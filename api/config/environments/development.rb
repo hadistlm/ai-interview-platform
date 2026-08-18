@@ -3,6 +3,11 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
+  # Allow the random subdomain Cloudflare Tunnel's quick-tunnel mode assigns
+  # each run, so local dev can be exposed through it without editing this
+  # file per session.
+  config.hosts << /.*\.trycloudflare\.com/
+
   # Code is not reloaded between requests.
   config.cache_classes = false
 
